@@ -16,6 +16,8 @@ jobs:
           distribution: temurin
           java-version: 21
           cache: maven
+      - name: Enable Sonar analysis for all modules
+        run: find . -name pom.xml -exec sed -i '/<sonar.skip>true<\/sonar.skip>/d' {} +
       - name: Build and analyze
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
